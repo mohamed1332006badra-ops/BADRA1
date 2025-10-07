@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journey in Cybersecurity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            background: linear-gradient(135deg, #0f1729 0%, #1a2332 50%, #0f1729 100%);
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cyber-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            pointer-events: none;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, #00d4ff 2px, #00d4ff 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, #00d4ff 2px, #00d4ff 4px);
+            background-size: 50px 50px;
+        }
+
+        .profile-img {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            object-fit: cover;
+            z-index: 10;
+        }
+
+        .slide-content {
+            z-index: 5;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 100%;
+            padding: 10px;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00d4ff, #7b68ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.8)); }
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #00d4ff;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #7b68ee;
+        }
+
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #c5d4e8;
+            margin-bottom: 10px;
+        }
+
+        .expertise-grid, .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .expertise-card, .tool-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .expertise-card:hover, .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .tool-card {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .tool-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        button {
+            background: linear-gradient(135deg, #00d4ff, #7b68ee);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1em;
+            color: #00d4ff;
+            z-index: 100;
+        }
+
+        .highlight {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li:before {
+            content: "▸ ";
+            color: #00d4ff;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #00d4ff;
+            border-radius: 10px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.2em;
+            color: #7b68ee;
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 4px solid #7b68ee;
+        }
+
+        /* Media Queries for Responsive Design */
+        @media (min-width: 768px) {
+            .slide {
+                padding: 40px;
+            }
+            
+            .profile-img {
+                width: 100px;
+                height: 100px;
+                top: 30px;
+                right: 30px;
+            }
+            
+            h1 {
+                font-size: 3.5em;
+            }
+            
+            h2 {
+                font-size: 2.5em;
+            }
+            
+            h3 {
+                font-size: 1.8em;
+            }
+            
+            p, li {
+                font-size: 1.3em;
+            }
+            
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .slide-content {
+                padding: 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .slide {
+                padding: 60px;
+            }
+            
+            .profile-img {
+                width: 120px;
+                height: 120px;
+                top: 30px;
+                right: 30px;
+            }
+            
+            h1 {
+                font-size: 4em;
+            }
+            
+            h2 {
+                font-size: 3em;
+            }
+            
+            h3 {
+                font-size: 1.8em;
+            }
+            
+            p, li {
+                font-size: 1.3em;
+            }
+            
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+            
+            .slide-content {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .slide {
+                overflow-y: auto;
+                padding-top: 70px;
+            }
+            
+            .profile-img {
+                top: 10px;
+                right: 10px;
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Introduction -->
+        <div class="slide active">
+            <div class="cyber-bg"></div>
+            <img src="https://image2url.com/images/1759862731681-5266073f-361f-421e-92c6-ecbb9d9e44c6.jpeg" alt="Profile" class="profile-img">
+            <div class="slide-content">
+                <h1>My Journey in Cybersecurity</h1>
+                <h3>Protecting the Digital World, One Byte at a Time</h3>
+                <p style="font-size: 1.3em; margin-top: 20px;">
+                    Hello! I'm a passionate <span class="highlight">cybersecurity professional</span> dedicated to 
+                    safeguarding digital systems, identifying vulnerabilities, and ensuring data integrity.
+                </p>
+                <p style="font-size: 1.2em; margin-top: 15px;">
+                    With a deep commitment to <span class="highlight">digital defense</span>, I work tirelessly to 
+                    stay ahead of emerging threats and protect what matters most.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: What is Cybersecurity? -->
+        <div class="slide">
+            <div class="cyber-bg"></div>
+            <img src="https://image2url.com/images/1759862731681-5266073f-361f-421e-92c6-ecbb9d9e44c6.jpeg" alt="Profile" class="profile-img">
+            <div class="slide-content">
+                <h2>What is Cybersecurity?</h2>
+                <p>
+                    <span class="highlight">Cybersecurity</span> is the practice of protecting systems, networks, 
+                    and data from digital attacks, unauthorized access, and malicious threats.
+                </p>
+                <div class="expertise-grid" style="margin-top: 30px;">
+                    <div class="expertise-card">
+                        <h3>🛡️ Protection</h3>
+                        <p>Defending critical infrastructure and sensitive information from cyber threats.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <h3>🔍 Detection</h3>
+                        <p>Identifying vulnerabilities and suspicious activities before they become breaches.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <h3>⚡ Response</h3>
+                        <p>Rapid incident response to minimize damage and restore normal operations.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <h3>🔐 Prevention</h3>
+                        <p>Implementing security measures to prevent future attacks and strengthen defenses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Areas of Expertise -->
+        <div class="slide">
+            <div class="cyber-bg"></div>
+            <img src="https://image2url.com/images/1759862731681-5266073f-361f-421e-92c6-ecbb9d9e44c6.jpeg" alt="Profile" class="profile-img">
+            <div class="slide-content">
+                <h2>My Areas of Expertise</h2>
+                <div class="expertise-grid">
+                    <div class="expertise-card">
+                        <h3>🎯 Penetration Testing</h3>
+                        <p>Simulating real-world attacks to identify security weaknesses before malicious actors do.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <h3>🔎 Vulnerability Assessment</h3>
+                        <p>Comprehensive scanning and analysis to discover and prioritize security vulnerabilities.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <h3>🌐 Network Security</h3>
+                        <p>Securing network infrastructure, monitoring traffic, and preventing unauthorized access.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <h3>🕵️ Digital Forensics</h3>
+                        <p>Investigating cyber incidents, analyzing evidence, and uncovering the source of breaches.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Projects & Achievements -->
+        <div class="slide">
+            <div class="cyber-bg"></div>
+            <img src="https://image2url.com/images/1759862731681-5266073f-361f-421e-92c6-ecbb9d9e44c6.jpeg" alt="Profile" class="profile-img">
+            <div class="slide-content">
+                <h2>Projects & Achievements</h2>
+                <ul style="margin-top: 20px;">
+                    <li>Completed advanced <span class="highlight">penetration testing training</span> and earned industry certifications</li>
+                    <li>Participated in multiple <span class="highlight">CTF competitions</span>, ranking among top performers</li>
+                    <li>Conducted security assessments for diverse organizations, identifying critical vulnerabilities</li>
+                    <li>Developed custom security tools and automation scripts to enhance threat detection</li>
+                    <li>Contributed to <span class="highlight">open-source security projects</span> and shared knowledge with the community</li>
+                    <li>Led training workshops on cybersecurity awareness and best practices</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 5: Tools & Technologies -->
+        <div class="slide">
+            <div class="cyber-bg"></div>
+            <img src="https://image2url.com/images/1759862731681-5266073f-361f-421e-92c6-ecbb9d9e44c6.jpeg" alt="Profile" class="profile-img">
+            <div class="slide-content">
+                <h2>Tools & Technologies</h2>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">🐉</div>
+                        <h3>Kali Linux</h3>
+                        <p>Primary OS for security testing</p>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon">🦈</div>
+                        <h3>Wireshark</h3>
+                        <p>Network protocol analyzer</p>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon">🍔</div>
+                        <h3>Burp Suite</h3>
+                        <p>Web application security testing</p>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon">🗺️</div>
+                        <h3>Nmap</h3>
+                        <p>Network discovery & scanning</p>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon">🚀</div>
+                        <h3>Metasploit</h3>
+                        <p>Penetration testing framework</p>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon">🐍</div>
+                        <h3>Python</h3>
+                        <p>Security automation & scripting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Future Vision -->
+        <div class="slide">
+            <div class="cyber-bg"></div>
+            <img src="https://image2url.com/images/1759862731681-5266073f-361f-421e-92c6-ecbb9d9e44c6.jpeg" alt="Profile" class="profile-img">
+            <div class="slide-content">
+                <h2>Future Vision</h2>
+                <p style="font-size: 1.3em; margin-top: 20px;">
+                    My mission is to make the digital world <span class="highlight">safer and more secure</span> 
+                    for everyone through:
+                </p>
+                <ul style="margin-top: 30px;">
+                    <li><span class="highlight">Innovation:</span> Developing cutting-edge security solutions and staying ahead of emerging threats</li>
+                    <li><span class="highlight">Education:</span> Raising awareness about cybersecurity best practices and training the next generation</li>
+                    <li><span class="highlight">Collaboration:</span> Working with security communities to share knowledge and strengthen collective defense</li>
+                    <li><span class="highlight">Research:</span> Exploring new vulnerabilities and contributing to the evolution of security standards</li>
+                    <li><span class="highlight">Impact:</span> Protecting critical infrastructure and ensuring data privacy for individuals and organizations</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Closing & Thanks -->
+        <div class="slide">
+            <div class="cyber-bg"></div>
+            <img src="https://image2url.com/images/1759862731681-5266073f-361f-421e-92c6-ecbb9d9e44c6.jpeg" alt="Profile" class="profile-img">
+            <div class="slide-content">
+                <h2>Thank You!</h2>
+                <p style="font-size: 1.3em; margin-top: 20px;">
+                    Thank you for joining me on this journey through cybersecurity. Together, we can build a 
+                    <span class="highlight">safer digital future</span>.
+                </p>
+                <div class="contact-info">
+                    <h3>Let's Connect</h3>
+                    <p>📧 Email: cybersecurity@example.com</p>
+                    <p>💼 LinkedIn: /in/cybersecurity-professional</p>
+                    <p>🐙 GitHub: /cybersec-expert</p>
+                </div>
+                <div class="quote">
+                    "Security is not a product, but a process. It's about constant vigilance, 
+                    continuous learning, and unwavering commitment to protecting what matters."
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">7</span>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) currentSlide = totalSlides - 1;
+            if (n < 0) currentSlide = 0;
+            
+            slides[currentSlide].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Add touch support for mobile devices
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                changeSlide(1); // Swipe left - next slide
+            }
+            if (touchEndX > touchStartX + swipeThreshold) {
+                changeSlide(-1); // Swipe right - previous slide
+            }
+        }
+
+        showSlide(0);
+    </script>
+</body>
+</html>
